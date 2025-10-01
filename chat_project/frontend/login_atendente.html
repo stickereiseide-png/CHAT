@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login do Atendente</title>
+    <!-- Link para o mesmo arquivo de estilo para manter a consistência visual -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-container">
+        <h2>Login do Atendente</h2>
+        <input type="text" id="atendente-nome" placeholder="Nome de usuário">
+        <input type="password" id="atendente-senha" placeholder="Senha">
+        <button id="login-button">Entrar</button>
+        <p id="error-message" class="hidden" style="color: red; margin-top: 10px;"></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginButton = document.getElementById('login-button');
+            const nomeInput = document.getElementById('atendente-nome');
+            const senhaInput = document.getElementById('atendente-senha');
+            const errorMessage = document.getElementById('error-message');
+
+            const handleLogin = async () => {
+                const nome = nomeInput.value.trim();
+                const senha = senhaInput.value.trim();
+
+                if (!nome || !senha) {
+                    errorMessage.textContent = 'Por favor, preencha todos os campos.';
+                    errorMessage.classList.remove('hidden');
+                    return;
+                }
+
+                try {
+                    // IMPORTANTE: No Codespaces ou em produção, substitua 'http://localhost:5000' 
+                    // pela URL pública do seu backend.
+                    const response = await fetch('http://localhost:5000/api/login/atendente', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ nome, senha } )
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok && data.success) {
+                        // Armazena os dados do usuário no navegador para usar na próxima página
+                        localStorage.setItem('username', data.nome);
+                        localStorage.setItem('userType', 'atendente');
+                        
+                        // Redireciona para a página de chat
+                        window.location.href = 'chat.html';
+                    } else {
+                        errorMessage.textContent = data.message || 'Erro ao tentar fazer login.';
+                        errorMessage.classList.remove('hidden');
+                    }
+                } catch (error) {
+                    console.error('Erro de conexão:', error);
+                    errorMessage.textContent = 'Não foi possível conectar ao servidor. Tente novamente mais tarde.';
+                    errorMessage.classList.remove('hidden');
+                }
+            };
+
+            loginButton.addEventListener('click', handleLogin);
+
+            // Permite o login pressionando "Enter" em qualquer um dos campos
+            senhaInput.addEventListener('keyup', (event) => {
+                if (event.key === 'Enter') {
+                    handleLogin();
+                }
+            });
+            
+            nomeInput.addEventListener('keyup', (event) => {
+                if (event.key === 'Enter') {
+                    handleLogin();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

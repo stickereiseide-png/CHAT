@@ -1,0 +1,107 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* --- Telas Iniciais --- */
+#login-container, #cliente-login-container, .selection-container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+input[type="text"], input[type="password"] {
+    width: 80%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+button:hover { background-color: #0056b3; }
+.button-link {
+    display: block; text-decoration: none; background-color: #007bff;
+    color: white; padding: 15px 30px; margin: 10px 0; border-radius: 5px;
+}
+.button-link:hover { background-color: #0056b3; }
+
+/* --- Container Principal do Chat --- */
+#chat-container {
+    width: 80vw; height: 90vh; max-width: 1200px;
+    background-color: #fff; border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex; overflow: hidden;
+}
+
+/* --- Painel do Atendente --- */
+#atendente-painel {
+    display: none; width: 30%; background-color: #f7f7f7;
+    border-right: 1px solid #e0e0e0; display: flex;
+    flex-direction: column; padding: 10px; box-sizing: border-box;
+}
+.panel-section { margin-bottom: 20px; }
+.panel-section h3 { margin-top: 0; font-size: 1em; padding-bottom: 5px; border-bottom: 1px solid #ddd; }
+#lista-espera, #minhas-conversas { list-style: none; padding: 0; margin: 0; }
+#lista-espera li, #minhas-conversas li {
+    padding: 10px; border-radius: 5px; margin-bottom: 5px; cursor: pointer;
+    background-color: #fff; border: 1px solid #eee; position: relative;
+    display: flex; justify-content: space-between; align-items: center;
+}
+#lista-espera li:hover { background-color: #e9f5ff; border-color: #007bff; }
+#minhas-conversas li.active { background-color: #007bff; color: white; }
+.notification-dot {
+    width: 10px; height: 10px; background-color: #ff4d4d;
+    border-radius: 50%; display: none;
+}
+#minhas-conversas li.has-unread .notification-dot { display: block; }
+
+/* --- Área Principal do Chat --- */
+#main-chat { width: 100%; display: flex; flex-direction: column; }
+#main-chat.com-painel { width: 70%; }
+#chat-header {
+    padding: 15px; font-weight: bold; background-color: #f7f7f7;
+    border-bottom: 1px solid #e0e0e0; display: flex;
+    justify-content: space-between; align-items: center;
+}
+#encerrar-chat-button {
+    padding: 5px 10px; font-size: 0.8em; background-color: #dc3545;
+    color: white; border: none; border-radius: 4px; cursor: pointer;
+}
+#encerrar-chat-button:hover { background-color: #c82333; }
+
+/* --- Mensagens --- */
+#messages { flex-grow: 1; padding: 20px; overflow-y: auto; background-color: #e5ddd5; }
+.message { margin-bottom: 15px; max-width: 70%; padding: 10px 15px; border-radius: 10px; line-height: 1.4; }
+.message.sent { background-color: #dcf8c6; align-self: flex-end; margin-left: auto; }
+.message.received { background-color: #fff; align-self: flex-start; margin-right: auto; }
+.message .sender { font-weight: bold; font-size: 0.8em; margin-bottom: 5px; color: #555; }
+.message.system { font-style: italic; color: #888; text-align: center; background-color: transparent; font-size: 0.9em; }
+
+/* Status da Mensagem (Checks) */
+.message-status { font-size: 12px; color: grey; margin-left: 8px; float: right; position: relative; bottom: -5px; }
+.message-status.read::before { content: '✔✔'; color: #4fc3f7; }
+.message-status.sent::before { content: '✔'; }
+
+/* --- Área de Input --- */
+.typing-indicator-hidden { display: none; }
+#typing-indicator { padding: 0 20px 10px; font-style: italic; color: #888; height: 20px; }
+#input-area { display: flex; padding: 15px; border-top: 1px solid #ccc; background-color: #f0f0f0; }
+#message-input { flex-grow: 1; padding: 10px; border: 1px solid #ccc; border-radius: 20px; margin-right: 10px; }
+#send-button { padding: 10px 20px; border: none; background-color: #128c7e; color: white; border-radius: 20px; cursor: pointer; }
+#send-button:hover { background-color: #075e54; }
